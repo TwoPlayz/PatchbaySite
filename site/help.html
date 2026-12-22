@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help - Patchbay</title>
+<meta name="description" content="Install Patchbay for STAGE TOUR, know what Windows may say, solve common problems, and remove it again.">
+<meta name="theme-color" content="#1b2027">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patchbay">
+<meta property="og:title" content="Help with Patchbay">
+<meta property="og:description" content="Install it, know what Windows may say, solve common problems, and remove it again.">
+<meta property="og:url" content="https://twoplayz.github.io/PatchbaySite/help.html">
+<meta property="og:image" content="https://twoplayz.github.io/PatchbaySite/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patchbay. The tail of the y is a cable that plugs into a jack.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/patchbay.ico">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the contents</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="wordmark" href="index.html" aria-label="Patchbay, first page">Patchba<span class="y">y</span></a>
+    <nav aria-label="Pages">
+      <ul>
+        <li><a class="tab" href="index.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg></span>Download</a></li>
+        <li><a class="tab" href="mods.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3.5"/></svg></span>Mods</a></li>
+        <li><a class="tab" href="publish.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7 8.5l5-5 5 5M4 16v4h16v-4"/></svg></span>Publish</a></li>
+        <li><a class="tab" href="help.html" aria-current="page"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg></span>Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script src="js/cable.js"></script>
+
+<main id="main">
+  <div class="help">
+    <div class="title">
+      <h1>Help</h1>
+      <nav aria-label="On this page">
+        <ul class="contents">
+          <li><a href="#install">Install</a></li>
+          <li><a href="#windows">What Windows may say</a></li>
+          <li><a href="#mods">Add a mod</a></li>
+          <li><a href="#play">Play</a></li>
+          <li><a href="#problems">Common problems</a></li>
+          <li><a href="#remove">Remove Patchbay</a></li>
+          <li><a href="#make">Make a mod</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="part" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p>You need 64-bit Windows, Steam, and STAGE TOUR installed in Steam.</p>
+      <ol class="steps">
+        <li>
+          <h3>Unpack the zip file</h3>
+          <p><a href="index.html">Download Patchbay</a> and unpack all of it into one folder, for example <code>C:\Games\Patchbay</code>. It does not work from inside the zip file.</p>
+        </li>
+        <li>
+          <h3>Open Patchbay.exe</h3>
+          <p>Windows may warn you. <a href="#windows">What it means</a></p>
+        </li>
+        <li>
+          <h3>Add it to the game</h3>
+          <p>Patchbay finds the game and shows you three short pages. On the last one, you add it to the game.</p>
+        </li>
+      </ol>
+      <p>This puts two files next to the game: <code>version.dll</code> and <code>patchbay.ini</code>. No file of the game is changed. If BepInEx or MelonLoader is installed for the game, remove it first. They do not work together, and their mods do not work in Patchbay.</p>
+    </section>
+
+    <section class="part" id="windows" aria-labelledby="windows-title">
+      <h2 id="windows-title">What Windows may say</h2>
+      <p>Patchbay is not signed, so Windows cannot tell who made it.</p>
+      <h3>“Windows protected your PC”</h3>
+      <p>Go on only if you got the zip file from this site or from <a href="https://github.com/TwoPlayz/StageTourMod/releases">its releases on GitHub</a>. Click “More info”, then “Run anyway”. To be sure that the file is the right one, compare its SHA-256 with the one on the <a href="index.html">first page</a>.</p>
+      <h3>Smart App Control</h3>
+      <p>This part of Windows 11 can block programs that are not signed, and it has no exceptions. Patchbay may not work on such a computer.</p>
+      <h3>A virus scanner takes a file away</h3>
+      <p>Patchbay loads mods into another program, as harmful programs do too, and some scanners do not like that. Patchbay then says that files are missing. Look at the history of the scanner, and unpack the whole zip file again.</p>
+    </section>
+
+    <section class="part" id="mods" aria-labelledby="mods-title">
+      <h2 id="mods-title">Add a mod</h2>
+      <ul class="points">
+        <li><strong>From the list:</strong> click “Manage mods”, then “Add mods”. Choose a mod and install it. You find the same mods <a href="mods.html">on this site</a>.</li>
+        <li><strong>From a file:</strong> click “Manage mods”, then “Add a file”, or drop a <code>.patchbay</code> file on the window. Mods from files are not updated by themselves.</li>
+      </ul>
+      <p>Before anything is installed, you see what will change, which other mods come with it, and which sites on the internet a mod uses.</p>
+      <figure class="shot">
+        <img src="img/launcher-install.png" width="900" height="600" loading="lazy" alt="The question before a mod is installed. It names one change, the labels Checked and Only you need it, and the two sites that the mod connects to.">
+        <figcaption>The question before a mod is installed. The mod in the picture is made up.</figcaption>
+      </figure>
+      <h3>How safe is a mod?</h3>
+      <p>Mods run in a sandbox. They can change the game, but they cannot open your files, start programs or reach anything else on your PC. A mod can only use the internet for the sites it lists. Patchbay reads the whole code of a mod before the game starts to make sure of this. No program is without mistakes, and this one is not either. So it is still better to install mods from people you trust.</p>
+      <p>A mod can still be bad: it can crash the game, or change your settings and scores in the game. The <a href="mods.html#labels">labels</a> help you to decide.</p>
+    </section>
+
+    <section class="part" id="play" aria-labelledby="play-title">
+      <h2 id="play-title">Play</h2>
+      <p>Click “Play”, or double-click an instance. Before the first start with mods, and after each update of the game, the game starts for a moment, closes, and starts again. This is normal.</p>
+      <p>In every game that you start with “Play”, Patchbay blocks the score upload and the achievements, also if all mods are off. Your scores are saved on your computer as always. For rankings and achievements, click “Play without mods” or start the game in Steam.</p>
+      <h3>With friends</h3>
+      <p>Mods that only you need work in every party. Lobby mods change what is played, so they are on only if everybody has the same version of them, and every member is a Steam friend of the host. Everybody starts the game with “Play” in Patchbay, and then chooses “Party” in the main menu.</p>
+      <p>This was tested with simulated parties, never with real friends in the real game. If you try it, please <a href="https://github.com/TwoPlayz/StageTourMod/issues">tell what happened</a>.</p>
+      <h3>With a controller</h3>
+      <p>Patchbay works with every controller that Windows sees as an Xbox controller, also with guitars of this kind. It shows at the bottom what the buttons do. Windows that belong to Windows itself, for example to choose a file, need a mouse or a keyboard.</p>
+    </section>
+
+    <section class="part" id="problems" aria-labelledby="problems-title">
+      <h2 id="problems-title">Common problems</h2>
+      <div class="answers">
+        <details>
+          <summary>The game does not appear</summary>
+          <p>Look at the window of Steam for a login, an update or a question. Then click “Stop” in Patchbay and try again.</p>
+        </details>
+        <details>
+          <summary>The game starts, but without mods</summary>
+          <p>Start it from Patchbay, not from Steam. If Steam has repaired the game files, the <code>version.dll</code> of Patchbay may be gone. Patchbay shows this and can add it again.</p>
+        </details>
+        <details>
+          <summary>No mod is loaded after an update of the game</summary>
+          <p>You may need a newer Patchbay. Replace its folder, start it, and add it to the game again if it asks. Your mods and settings stay.</p>
+        </details>
+        <details>
+          <summary>One mod does not fit any more after an update of the game</summary>
+          <p>Look for an update of the mod, or switch it off until there is one.</p>
+        </details>
+        <details>
+          <summary>Patchbay refuses a mod</summary>
+          <p>One refused mod stops the start with all mods. Switch it off or remove it, and the others start. Tell its author.</p>
+          <p>If Patchbay says “is not allowed”, the mod wanted to reach something outside of the game that no mod may reach. Remove it.</p>
+        </details>
+        <details>
+          <summary>The game crashes or behaves strangely</summary>
+          <p>Try “Play without mods”. If the game is fine then, switch off half of your mods and try again, until you have found the one. Tell its author, not the makers of the game.</p>
+        </details>
+        <details>
+          <summary>A mod has bad settings</summary>
+          <p>Choose “Default settings” for this mod in the Mods menu of the game. If you do not get so far, close the game, click “Manage mods” and the folder next to the mod, and delete <code>settings.toml</code>.</p>
+        </details>
+        <details>
+          <summary>There is a version.dll from another program</summary>
+          <p>Patchbay does not touch it and tells you. Remove the other program first if you want to use Patchbay.</p>
+        </details>
+        <details>
+          <summary>Something else, or you want to report it</summary>
+          <p>The log says what happened at the last start. Click “Open the log” next to an instance, then “Copy”. Read it before you post it: it can have paths with the name of your Windows account. Then write what happened <a href="https://github.com/TwoPlayz/StageTourMod/issues">on GitHub</a>.</p>
+          <p>Report a harmful mod in private: open the <a href="https://github.com/TwoPlayz/patchbay-mods/security">Security page of the mods</a> and choose “Report a vulnerability”.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="part" id="remove" aria-labelledby="remove-title">
+      <h2 id="remove-title">Remove Patchbay</h2>
+      <p>Close the game first.</p>
+      <ol class="steps">
+        <li>
+          <h3>Take it out of the game</h3>
+          <p>In the settings of Patchbay, click “Remove Patchbay from the game”. The game folder is then as before. If you had switched on <code>patchbay://</code> links, switch them off there too.</p>
+        </li>
+        <li>
+          <h3>Delete its folder</h3>
+          <p>Close Patchbay and delete the folder you unpacked it into.</p>
+        </li>
+        <li>
+          <h3>Delete your mods</h3>
+          <p>They are in <code>%LOCALAPPDATA%\Patchbay</code>, with all their settings and saves. You can paste this into the address line of the Explorer. Keep the folder if you may come back.</p>
+        </li>
+      </ol>
+      <p>Is Patchbay deleted already? Then delete <code>version.dll</code> and <code>patchbay.ini</code> in the game folder by hand. To find it, right-click the game in Steam and choose “Manage”, “Browse local files”. Scores you made with mods stay in the game.</p>
+    </section>
+
+    <section class="part" id="make" aria-labelledby="make-title">
+      <h2 id="make-title">Make a mod</h2>
+      <p>You write mods in C#. You need to know a little of it, and nothing about Unity. Patchbay checks your mod against the installed game and tells you about most mistakes before the game starts.</p>
+      <p class="buttons"><a class="button" href="https://github.com/TwoPlayz/StageTourMod/blob/main/docs/MODDING.md">Read the guide on GitHub</a> <a class="button plain" href="publish.html">Publish a mod</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div>
+    <p>Patchbay is a fan project. It is not connected to the makers of the game, and they have neither approved nor tested it. STAGE TOUR is a trademark of its owner.</p>
+    <ul>
+      <li><a href="https://github.com/TwoPlayz/StageTourMod">Patchbay on GitHub</a></li>
+      <li><a href="https://github.com/TwoPlayz/patchbay-mods">Mods on GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://twoplayz.github.io; connect-src 'self' https://twoplayz.github.io https://api.github.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patchbay: mods for STAGE TOUR</title>
+<meta name="description" content="Patchbay is a free, fan-made mod loader, launcher and mod browser for the PC rhythm game STAGE TOUR.">
+<meta name="theme-color" content="#1b2027">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patchbay">
+<meta property="og:title" content="Patchbay: mods for STAGE TOUR">
+<meta property="og:description" content="A free, fan-made mod loader, launcher and mod browser for the PC rhythm game STAGE TOUR.">
+<meta property="og:url" content="https://twoplayz.github.io/PatchbaySite/">
+<meta property="og:image" content="https://twoplayz.github.io/PatchbaySite/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patchbay. The tail of the y is a cable that plugs into a jack.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/patchbay.ico">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the contents</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="wordmark" href="index.html" aria-label="Patchbay, first page">Patchba<span class="y">y</span></a>
+    <nav aria-label="Pages">
+      <ul>
+        <li><a class="tab" href="index.html" aria-current="page"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg></span>Download</a></li>
+        <li><a class="tab" href="mods.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3.5"/></svg></span>Mods</a></li>
+        <li><a class="tab" href="publish.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7 8.5l5-5 5 5M4 16v4h16v-4"/></svg></span>Publish</a></li>
+        <li><a class="tab" href="help.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg></span>Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script src="js/cable.js"></script>
+
+<main id="main">
+  <div class="hero">
+    <div class="words">
+      <h1>Plug mods into STAGE&nbsp;TOUR</h1>
+      <p class="lead">Patchbay is a free mod loader, launcher and mod browser for the PC rhythm game STAGE TOUR. It is made by fans.</p>
+      <p class="get"><a class="button primary big" id="download" href="https://github.com/TwoPlayz/StageTourMod/releases"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span id="download-text">Download from GitHub</span></a></p>
+      <p class="release small" id="release" role="status">The button opens the page with all versions.</p>
+      <details class="hash" id="hash" hidden>
+        <summary>Check the file (SHA-256)</summary>
+        <p>In PowerShell, <code>Get-FileHash Patchbay.zip</code> has to show the same:</p>
+        <code id="sha256"></code>
+      </details>
+      <p class="small">For 64-bit Windows. It is not signed, so Windows may warn you. <a href="#install">What to do then</a></p>
+    </div>
+    <figure class="shot">
+      <img src="img/launcher-instances.png" width="900" height="600" alt="The launcher. It shows the instances friday-band, main and practice, and a big button Play for main, which has 8 mods.">
+      <figcaption>The first page of Patchbay, with three instances as an example</figcaption>
+    </figure>
+  </div>
+
+  <svg class="fan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="info" d="M68 0C68 74 20 40 20 92"/>
+    <path class="accent" d="M55 0C55 70 0 34 0 92"/>
+    <path class="violet" d="M88 0C88 66 60 44 60 92"/>
+    <path class="good" d="M61 0C61 66 40 44 40 92"/>
+    <path class="lime" d="M76 0C76 66 80 44 80 92"/>
+  </svg>
+  <ul class="patch">
+    <li class="accent">
+      <span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L21 8l-9 4.5L3 8zM3 12l9 4.5 9-4.5M3 16l9 4.5 9-4.5"/></svg></span>
+      <h2 class="strong">Instances</h2>
+      <p>A set of mods with its own settings and saves. Have one for every day, one for parties and one to try things out.</p>
+    </li>
+    <li class="info">
+      <span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3.5"/></svg></span>
+      <h2 class="strong">Mod browser</h2>
+      <p>Find a mod, see what will change, install it. Updates come the same way. You copy no files into folders.</p>
+    </li>
+    <li class="good">
+      <span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 3V12c0 4.5-3 7.3-7.5 8.5-4.5-1.2-7.5-4-7.5-8.5V6.5z"/></svg></span>
+      <h2 class="strong">Sandbox</h2>
+      <p>Mods can change the game. They cannot open your files or start programs. You see which sites a mod uses before you install it.</p>
+    </li>
+    <li class="violet">
+      <span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M2.5 20a6 6 0 0 1 12 0M19.7 9.5a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0M13.5 16.7A4.8 4.8 0 0 1 21.8 20"/></svg></span>
+      <h2 class="strong">Parties</h2>
+      <p>Lobby mods change what is played. They are on when all your friends have them too. So far this was only tested with simulated parties.</p>
+    </li>
+    <li class="lime">
+      <span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 3.6l.9 4.6a2.4 2.4 0 0 1-4.2 2L16 15.5H8l-2.1 2.2a2.4 2.4 0 0 1-4.2-2l.9-4.6A4.5 4.5 0 0 1 7 7.5zM8 9.8v3M6.5 11.3h3M15.3 12.3v.01M17.3 10.3v.01"/></svg></span>
+      <h2 class="strong">Keyboard and controller</h2>
+      <p>Use the launcher with the keys or an Xbox controller, also with a guitar that Windows sees as one.</p>
+    </li>
+  </ul>
+
+  <section class="part" aria-labelledby="newest">
+    <h2 id="newest">New on the list</h2>
+    <p>The launcher shows the same list. Every mod on it has passed the automatic checks.</p>
+    <noscript><p>The list needs JavaScript here. It is also <a href="https://github.com/TwoPlayz/patchbay-mods/tree/main/mods">on GitHub</a>.</p></noscript>
+    <ul class="mods" id="mods"></ul>
+    <p class="more"><a class="button" href="mods.html">See all mods</a></p>
+  </section>
+
+  <section class="part" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install it in three steps</h2>
+    <p>You need 64-bit Windows, Steam, and STAGE TOUR installed in Steam.</p>
+    <ol class="steps across">
+      <li>
+        <h3>Unpack the zip file</h3>
+        <p>Put all of it into one folder, for example <code>C:\Games\Patchbay</code>. It does not work from inside the zip file.</p>
+      </li>
+      <li>
+        <h3>Open Patchbay.exe</h3>
+        <p>Windows may say <strong>“Windows protected your PC”</strong>, because Patchbay is not signed. If you got the file from here, click <strong>“More info”</strong>, then <strong>“Run anyway”</strong>.</p>
+      </li>
+      <li>
+        <h3>Add it to the game</h3>
+        <p>Patchbay finds the game and leads you through three short pages. It puts two files next to the game and changes none of the game’s own.</p>
+      </li>
+    </ol>
+    <p class="more">Windows does not let it start at all, or files are missing? <a href="help.html#windows">Help with that</a></p>
+  </section>
+
+  <div class="pair">
+    <section aria-labelledby="fair">
+      <h2 id="fair">What it leaves alone</h2>
+      <ul>
+        <li class="good"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5L10 18l9.5-11.5"/></svg>Start the game in Steam, and it is the unchanged game.</li>
+        <li class="good"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5L10 18l9.5-11.5"/></svg>Rankings stay fair. In every game that you start with “Play”, Patchbay blocks the score upload and the achievements. Your scores are saved on your computer.</li>
+        <li class="good"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5L10 18l9.5-11.5"/></svg>Strangers meet no mods. The search for matches with them is off. Parties with friends work.</li>
+        <li class="good"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5L10 18l9.5-11.5"/></svg>It unlocks nothing you have not bought, and takes no songs out of the game.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="unfinished">
+      <h2 id="unfinished">What is not finished</h2>
+      <ul>
+        <li class="accent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg>This is version 0.1, and still in development.</li>
+        <li class="accent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg>Nobody has played a real party with mods yet. If you do, please <a href="https://github.com/TwoPlayz/StageTourMod/issues">tell what happened</a>.</li>
+        <li class="accent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg>No check is perfect, and this sandbox has only been tested by Patchbay itself. Install mods from people you trust.</li>
+        <li class="accent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg>No licence has been chosen for Patchbay yet.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div>
+    <p>Patchbay is a fan project. It is not connected to the makers of the game, and they have neither approved nor tested it. STAGE TOUR is a trademark of its owner.</p>
+    <ul>
+      <li><a href="https://github.com/TwoPlayz/StageTourMod">Patchbay on GitHub</a></li>
+      <li><a href="https://github.com/TwoPlayz/patchbay-mods">Mods on GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

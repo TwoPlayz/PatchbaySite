@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://twoplayz.github.io; connect-src 'self' https://twoplayz.github.io; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods for STAGE TOUR - Patchbay</title>
+<meta name="description" content="All mods for STAGE TOUR that you can install with Patchbay, with their safety labels and the sites they use.">
+<meta name="theme-color" content="#1b2027">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patchbay">
+<meta property="og:title" content="Mods for STAGE TOUR">
+<meta property="og:description" content="All mods that you can install with Patchbay, with their safety labels and the sites they use.">
+<meta property="og:url" content="https://twoplayz.github.io/PatchbaySite/mods.html">
+<meta property="og:image" content="https://twoplayz.github.io/PatchbaySite/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patchbay. The tail of the y is a cable that plugs into a jack.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/patchbay.ico">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/mods.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the contents</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="wordmark" href="index.html" aria-label="Patchbay, first page">Patchba<span class="y">y</span></a>
+    <nav aria-label="Pages">
+      <ul>
+        <li><a class="tab" href="index.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg></span>Download</a></li>
+        <li><a class="tab" href="mods.html" aria-current="page"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3.5"/></svg></span>Mods</a></li>
+        <li><a class="tab" href="publish.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7 8.5l5-5 5 5M4 16v4h16v-4"/></svg></span>Publish</a></li>
+        <li><a class="tab" href="help.html"><span class="jack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M12 11v5.5M12 7.8v.01"/></svg></span>Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script src="js/cable.js"></script>
+
+<main id="main" tabindex="-1">
+  <div id="list">
+    <div class="title">
+      <h1>Mods</h1>
+      <p class="quiet">Install them in Patchbay: open it, click “Manage mods”, then “Add mods”.</p>
+    </div>
+    <noscript><p class="notice accent">This list needs JavaScript. All mods are also <a href="https://github.com/TwoPlayz/patchbay-mods/tree/main/mods">on GitHub</a>.</p></noscript>
+    <div class="filters" id="filters" role="search" hidden>
+      <div class="fields">
+        <div class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 10.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0M15 15l5 5"/></svg>
+          <input id="search" type="search" placeholder="Search by name, author or description" aria-label="Search by name, author or description" autocomplete="off" spellcheck="false">
+        </div>
+        <select id="order" aria-label="Order">
+          <option value="updated">Recently updated</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+      <div class="chips" id="tags" role="group" aria-label="Tags"></div>
+      <p class="found" id="found" role="status"></p>
+    </div>
+    <h2 class="unseen">The list</h2>
+    <ul class="mods" id="mods"></ul>
+    <div id="nothing"></div>
+
+    <section class="legend" aria-labelledby="labels">
+      <h2 id="labels">What the labels mean</h2>
+      <dl>
+        <div>
+          <dt><span class="badge good"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 20.5a7 7 0 0 1 14 0"/></svg>Reviewed</span></dt>
+          <dd>A person has read the code of this version. That finds a lot, but it is no guarantee.</dd>
+        </div>
+        <div>
+          <dt><span class="badge info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5L10 18l9.5-11.5"/></svg>Checked</span></dt>
+          <dd>Only automatic checks looked at this version, no person. They keep it inside the game, but cannot say whether it is any good.</dd>
+        </div>
+        <div>
+          <dt><span class="badge muted"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 20.5a7 7 0 0 1 14 0"/></svg>Only you need it</span></dt>
+          <dd>It changes only what you see and hear. It works in every party, whoever else is there.</dd>
+        </div>
+        <div>
+          <dt><span class="badge accent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M2.5 20a6 6 0 0 1 12 0M19.7 9.5a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0M13.5 16.7A4.8 4.8 0 0 1 21.8 20"/></svg>Everyone in the party needs it</span></dt>
+          <dd>It changes what is played. In a party it is switched off unless everybody has the same version.</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+  <div id="mod" hidden></div>
+</main>
+
+<footer class="bottom">
+  <div>
+    <p>Patchbay is a fan project. It is not connected to the makers of the game, and they have neither approved nor tested it. STAGE TOUR is a trademark of its owner.</p>
+    <ul>
+      <li><a href="https://github.com/TwoPlayz/StageTourMod">Patchbay on GitHub</a></li>
+      <li><a href="https://github.com/TwoPlayz/patchbay-mods">Mods on GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
