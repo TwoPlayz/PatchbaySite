@@ -1,0 +1,115 @@
+# Checks one file for the server for uploads, which starts this. The file comes from a stranger, so this has
+# no secrets, may only read, and never runs anything out of it.
+#
+# Everybody can read the log while this runs. So the only input is the number of the upload, and the log
+# says nothing but the verdict. What the server trusts is GitHub's signed statement (OpenID Connect) that
+# this very run is calling: see server/src/actions.js.
+name: Check an upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Number of the upload
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  # Only lets the run ask GitHub for that statement.
+  id-token: write
+
+env:
+  # Not an input, or whoever starts this could send the statement elsewhere. server/setup.mjs writes it here.
+  UPLOAD_SERVER: ""
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 1
+        with:
+          repository: TwoPlayz/patchbay-mods
+          path: mods
+          persist-credentials: false
+
+      - name: Get Patchbay
+        timeout-minutes: 2
+        run: mods/.github/get-patchbay.ps1 -Folder "$env:RUNNER_TEMP/tools"
+
+      - name: Check
+        id: check
+        timeout-minutes: 4
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $upload = "$((Get-Content -Raw $env:GITHUB_EVENT_PATH | ConvertFrom-Json).inputs.upload)"
+          if ($upload -cnotmatch '\A[0-9a-f]{32}\z') { throw 'This is not the number of an upload.' }
+          if (-not $env:UPLOAD_SERVER) { throw 'Run server/setup.mjs first. It writes the address of the server into this file.' }
+
+          $file = "$env:RUNNER_TEMP/upload.patchbay"
+          # It can take a moment until the file has arrived in this part of the world.
+          for ($try = 1; ; $try++) {
+              try {
+                  $me = Invoke-RestMethod -TimeoutSec 20 -Uri "$env:ACTIONS_ID_TOKEN_REQUEST_URL&audience=$env:UPLOAD_SERVER" `
+                      -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" }
+                  "::add-mask::$($me.value)"
+                  $answer = Invoke-WebRequest -TimeoutSec 60 -MaximumRedirection 0 -UseBasicParsing -OutFile $file -PassThru `
+                      -Uri "$env:UPLOAD_SERVER/runner/uploads/$upload/package" -Headers @{ Authorization = "Bearer $($me.value)" }
+                  break
+              }
+              catch { if ($try -ge 5) { throw 'The server does not give us the file.' } }
+              Start-Sleep -Seconds (4 * $try)
+          }
+          $login = "$($answer.Headers['X-Submitter-Login'])"
+          $number = "$($answer.Headers['X-Submitter-Id'])"
+          if ($login -cnotmatch '\A[A-Za-z0-9_-]{1,64}\z' -or $number -cnotmatch '\A[1-9][0-9]{0,15}\z') {
+              throw 'The server does not say who sent the file.'
+          }
+
+          # What it prints can contain texts of the mod, which could even be commands for GitHub.
+          & {
+              $ErrorActionPreference = 'Continue'
+              & "$env:RUNNER_TEMP/tools/patchbay.exe" --home "$env:RUNNER_TEMP/patchbay" registry inspect $file --folder mods `
+                  "--submitter=$login" "--submitter-id=$number" --output "$env:RUNNER_TEMP/result.json"
+          } *> $null
+          if ($LASTEXITCODE -ne 0) { throw "Patchbay could not decide ($LASTEXITCODE)." }
+          $verdict = (Get-Content -Raw "$env:RUNNER_TEMP/result.json" | ConvertFrom-Json).verdict
+          if ($verdict -cnotin 'passed', 'needs_fix', 'malicious') { throw 'Patchbay did not decide.' }
+          "Verdict: $verdict"
+
+      # Also if something above went wrong, so that nobody waits in vain.
+      - name: Tell the server
+        if: always()
+        timeout-minutes: 2
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $upload = "$((Get-Content -Raw $env:GITHUB_EVENT_PATH | ConvertFrom-Json).inputs.upload)"
+          if ($upload -cnotmatch '\A[0-9a-f]{32}\z' -or -not $env:UPLOAD_SERVER) { throw 'There is nobody to tell.' }
+          $result = "$env:RUNNER_TEMP/result.json"
+          $body = [Text.Encoding]::UTF8.GetBytes('{ "format": 1, "verdict": "failed" }')
+          if ($env:OUTCOME -eq 'success' -and (Get-Item $result).Length -le 1500000) { $body = [IO.File]::ReadAllBytes($result) }
+          for ($try = 1; ; $try++) {
+              $status = 0
+              try {
+                  $me = Invoke-RestMethod -TimeoutSec 10 -Uri "$env:ACTIONS_ID_TOKEN_REQUEST_URL&audience=$env:UPLOAD_SERVER" `
+                      -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" }
+                  "::add-mask::$($me.value)"
+                  $null = Invoke-WebRequest -TimeoutSec 10 -MaximumRedirection 0 -UseBasicParsing -Method Post -Body $body `
+                      -Uri "$env:UPLOAD_SERVER/runner/uploads/$upload/result" -ContentType 'application/json' `
+                      -Headers @{ Authorization = "Bearer $($me.value)" }
+                  'The server has the result.'
+                  break
+              }
+              catch { if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode } }
+              # It took an earlier one whose answer got lost, or it does not wait for this any more.
+              if ($status -eq 409) { 'The server has a result already.'; break }
+              if ($try -ge 5) { throw "The server does not take the result ($status)." }
+              Start-Sleep -Seconds (3 * $try)
+          }

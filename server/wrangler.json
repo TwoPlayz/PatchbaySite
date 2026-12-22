@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "patchbay-uploads",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "vars": {
+    "SITE_ORIGIN": "https://twoplayz.github.io",
+    "SITE_PATH": "/PatchbaySite/",
+    "MODS_REPOSITORY": "TwoPlayz/patchbay-mods",
+    "SITE_REPOSITORY": "TwoPlayz/PatchbaySite",
+    "OWNER_ID": "47205311",
+    "TURNSTILE_ACTION": "upload",
+    "AUTO_MERGE": "off"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "patchbay-uploads",
+      "database_id": "setup.mjs writes it here",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "FILES",
+      "id": "setup.mjs writes it here"
+    }
+  ],
+  "triggers": {
+    "crons": ["23 * * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
+  }
+}

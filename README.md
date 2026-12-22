@@ -11,6 +11,8 @@ game.
 |---|---|
 | `site` | The pages: plain HTML, CSS and JavaScript, no build step. What is on `main` goes online by itself |
 | `site-tests` | Tests, and a server for trying the pages on your own computer |
+| `server` | Takes uploads, has them checked and submits them to the list. [How to set it up](server/README.md) |
+| `docs` | [How the site, the server and the check work together](docs/API.md) |
 
 ## Changing the pages
 
