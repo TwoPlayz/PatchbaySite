@@ -19,14 +19,14 @@
     {
       "binding": "DB",
       "database_name": "patchbay-uploads",
-      "database_id": "setup.mjs writes it here",
+      "database_id": "4695b0ee-6e33-46c9-a203-08d833bd0fe9",
       "migrations_dir": "migrations"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "FILES",
-      "id": "setup.mjs writes it here"
+      "id": "eecb225325eb4d68bd8bdf5e8922bb41"
     }
   ],
   "triggers": {

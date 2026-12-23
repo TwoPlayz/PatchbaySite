@@ -21,7 +21,7 @@ permissions:
 
 env:
   # Not an input, or whoever starts this could send the statement elsewhere. server/setup.mjs writes it here.
-  UPLOAD_SERVER: ""
+  UPLOAD_SERVER: "https://patchbay-uploads.twoplayz.workers.dev"
 
 jobs:
   check:
