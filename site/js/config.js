@@ -8,7 +8,7 @@ export const config = {
   // The list of mods that the launcher uses too.
   list: "https://twoplayz.github.io/patchbay-mods/v1/",
   // The server for uploads, without a slash at the end. Empty: uploading is not open yet.
-  api: "",
+  api: "https://patchbay-uploads.twoplayz.workers.dev",
   // The public key of Cloudflare Turnstile. Empty: its script is not loaded.
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAG9N67HBYFARIjXh",
 };
