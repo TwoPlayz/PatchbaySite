@@ -1,6 +1,6 @@
 # Patchbay website
 
-The website of [Patchbay](https://github.com/TwoPlayz/StageTourMod), the mod loader, launcher and mod browser for
+The website of [Patchbay](https://github.com/TwoPlayz/Patchbay-Launcher), the mod loader, launcher and mod browser for
 STAGE TOUR: **https://twoplayz.github.io/PatchbaySite/**
 
 It shows what Patchbay is, offers the newest version for download, and lists the mods of

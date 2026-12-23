@@ -2,7 +2,7 @@
 // Content-Security-Policy at the top of index.html and mods.html too. The tests check that.
 export const config = {
   // Where new versions of Patchbay come from. The file is called Patchbay.zip.
-  releases: "TwoPlayz/StageTourMod",
+  releases: "TwoPlayz/Patchbay-Launcher",
   // Where mods are submitted.
   mods: "TwoPlayz/patchbay-mods",
   // The list of mods that the launcher uses too.

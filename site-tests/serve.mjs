@@ -101,7 +101,7 @@ async function answer(request, settings) {
     return found.redirect ? { redirect: BASE + found.redirect } : json(found.body, found.status);
   }
   if (inside.startsWith("mock-github/")) {
-    if (settings.release === "ok") return json(release("TwoPlayz/StageTourMod"));
+    if (settings.release === "ok") return json(release("TwoPlayz/Patchbay-Launcher"));
     return json({ message: "no" }, settings.release === "none" ? 404 : 403);
   }
   if (inside.startsWith("mock-list/v1/")) {

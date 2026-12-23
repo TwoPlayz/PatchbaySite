@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { newest, read } from "../site/js/releases.js";
 import { release } from "./mock.mjs";
 
-const REPOSITORY = "TwoPlayz/StageTourMod";
+const REPOSITORY = "TwoPlayz/Patchbay-Launcher";
 const MINUTE = 60_000;
 
 function storage() {
