@@ -3,7 +3,7 @@
 //     node site-tests/pictures.mjs <folder> [part of a name] [--live] [--widths=1280,390]
 //
 // It also tells what a picture does not show: errors in the console, things that the policy of a page
-// forbids, and pages that are wider than the screen.
+// forbids, pages that are wider than the screen, and links that something else lies on.
 
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -47,6 +47,15 @@ async function show(name, page, make = async () => {}, change = {}, expected = [
       .filter((one) => one.getBoundingClientRect().right > innerWidth + 1 && !one.closest(".wide, svg, .unseen"))
       .slice(0, 3).map((one) => one.tagName + "." + one.className).join(" ")`);
     if (wide !== false) problems.push(`wider than the screen: ${wide}`);
+    const covered = await tab.run(`[...document.querySelectorAll("a[href]:not(.skip), button, summary")]
+      .filter((one) => one.checkVisibility({ visibilityProperty: true }))
+      .map((one) => {
+        one.scrollIntoView({ block: "center", behavior: "instant" });
+        const { left, top, width, height } = one.getClientRects()[0];
+        const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+        return !hit || one.contains(hit) || hit.contains(one) ? "" : one.textContent.trim() + " below " + hit.outerHTML.slice(0, 40);
+      }).filter(Boolean).join(", ")`);
+    if (covered) problems.push(`cannot be clicked: ${covered}`);
     if (problems.length) process.exitCode = 1;
     console.log(`${problems.length ? "BAD" : "ok "} ${name}-${width}${problems.map((problem) => `\n      ${problem}`).join("")}`);
   }
