@@ -23,4 +23,5 @@ cd site-tests && node --test        the tests
 ```
 
 All addresses are in `site/js/config.js`. A new version of Patchbay or a new mod needs no change here: the pages ask
-GitHub for the newest release and read the same list as the launcher.
+GitHub for the newest release and read the same list as the launcher. A release needs `Patchbay.exe`, and can have
+`Patchbay-Dev.zip` for people who make mods.

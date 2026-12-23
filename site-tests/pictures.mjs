@@ -66,6 +66,18 @@ const write = (text) => async () => {
   await listed();
   await tab.run(`{ const field = document.querySelector("#search"); field.value = ${JSON.stringify(text)}; field.dispatchEvent(new Event("input")); }`);
 };
+/** The first page once the newest release is known. The hash, the first step and the tools have to fit its file. */
+const offers = (file, step, hasTools) => async () => {
+  await listed();
+  await tab.until(`document.querySelector("#download").href.endsWith("/${file}")`, file);
+  const shown = await tab.run(`[
+    document.querySelector("#hash-command").textContent,
+    [...document.querySelectorAll(".steps > li")].find((one) => !one.hidden).querySelector("h3").textContent,
+    !document.querySelector("#tools").hidden,
+  ].join(", ")`);
+  const expected = [`Get-FileHash ${file}`, step, hasTools].join(", ");
+  if (shown !== expected) tab.problems.push(`shows "${shown}" instead of "${expected}"`);
+};
 const said = (text) => tab.until(`document.querySelector("#stage h2")?.textContent === ${JSON.stringify(text)}`, text);
 
 async function signIn() {
@@ -94,10 +106,11 @@ async function publish() {
 }
 
 try {
-  await show("index", "index.html", async () => {
+  const answered = async () => {
     await listed();
     await tab.until(`!/The button opens/.test(document.querySelector("#release").textContent)`, "the release");
-  }, {}, isLive ? ["404"] : []);
+  };
+  await show("index", "index.html", isLive ? answered : offers("Patchbay.exe", "Download Patchbay", true), {}, isLive ? ["404"] : []);
   await show("mods", "mods.html", listed);
   const live = ["patchbay.highway_colors", "patchbay.hello_stage", "patchbay.loading_tips"];
   const made = ["ann.neon_frets", "otto.stream_overlay", "ravi.double_notes", "long_tail.everything", "bo.easy_streaks"];
@@ -109,6 +122,7 @@ try {
   await show("404", "no/such/page", undefined, {}, ["404"]);
 
   if (!isLive) {
+    await show("index-old-release", "index.html", offers("Patchbay.zip", "Unpack the zip file", false), { release: "old" });
     await show("index-no-release", "index.html", listed, { release: "none", list: "empty" }, ["404"]);
     await show("index-failed", "index.html", listed, { release: "failed", list: "failed" }, ["403", "503"]);
     await show("mods-search", "mods.html", write("chat"));

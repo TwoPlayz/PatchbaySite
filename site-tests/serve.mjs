@@ -11,7 +11,8 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { error, list, MockServer, release, RESULTS } from "./mock.mjs";
+import { config } from "../site/js/config.js";
+import { error, list, MockServer, oldRelease, release, RESULTS } from "./mock.mjs";
 
 const SITE = fileURLToPath(new URL("../site/", import.meta.url));
 export const BASE = "/PatchbaySite/";
@@ -28,7 +29,7 @@ const TYPES = {
   ".ico": "image/x-icon",
 };
 
-/** Settings that can be changed while it runs. `null` for `release` means that there is none yet. */
+/** Settings that can be changed while it runs. `old` for `release` is the one with Patchbay.zip. */
 export function mockSettings() {
   return { server: new MockServer(), api: true, turnstile: "no", list: "ok", release: "ok", isLive: false };
 }
@@ -63,7 +64,7 @@ function controls(settings) {
     <h2>Uploading is open</h2><ul>${["yes", "no"].map((is) => link("api", is, settings.api === (is === "yes"))).join("")}</ul>
     <h2>Turnstile (loads the real script of Cloudflare with a test key)</h2><ul>${Object.keys(TEST_KEYS).map((is) => link("turnstile", is, settings.turnstile === is)).join("")}</ul>
     <h2>The list</h2><ul>${["ok", "empty", "failed"].map((is) => link("list", is, settings.list === is)).join("")}</ul>
-    <h2>The release</h2><ul>${["ok", "none", "failed"].map((is) => link("release", is, settings.release === is)).join("")}</ul>`;
+    <h2>The release</h2><ul>${["ok", "old", "none", "failed"].map((is) => link("release", is, settings.release === is)).join("")}</ul>`;
 }
 
 export function set(settings, name, value) {
@@ -101,7 +102,8 @@ async function answer(request, settings) {
     return found.redirect ? { redirect: BASE + found.redirect } : json(found.body, found.status);
   }
   if (inside.startsWith("mock-github/")) {
-    if (settings.release === "ok") return json(release("TwoPlayz/Patchbay-Launcher"));
+    if (settings.release === "ok") return json(release(config.releases));
+    if (settings.release === "old") return json(oldRelease(config.releases));
     return json({ message: "no" }, settings.release === "none" ? 404 : 403);
   }
   if (inside.startsWith("mock-list/v1/")) {

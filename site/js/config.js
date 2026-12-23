@@ -1,7 +1,7 @@
 // All settings of the site. If an address here gets another origin, add the origin to the
 // Content-Security-Policy at the top of index.html and mods.html too. The tests check that.
 export const config = {
-  // Where new versions of Patchbay come from. The file is called Patchbay.zip.
+  // Where new versions of Patchbay come from. js/releases.js knows the names of the files.
   releases: "TwoPlayz/Patchbay-Launcher",
   // Where mods are submitted.
   mods: "TwoPlayz/patchbay-mods",

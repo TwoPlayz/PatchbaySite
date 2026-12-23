@@ -2,26 +2,34 @@
 // minutes, also if it was "there is none".
 
 const GITHUB = "https://api.github.com";
-const FILE = "Patchbay.zip";
+const LAUNCHER = "Patchbay.exe";
+// For people who make mods.
+const TOOLS = "Patchbay-Dev.zip";
+// Version 0.1.0 has only this one. When a newer one is there, delete everything that names it, also in
+// home.js, index.html and site-tests.
+const OLD = "Patchbay.zip";
 const KEEP = 10 * 60 * 1000;
-const PLACE = "patchbay.release";
+const PLACE = "patchbay.release-2";
 
 /** What GitHub says about a release, or `null` if nobody can download Patchbay from it. */
 export function read(answer, repository) {
   if (!answer || answer.draft || typeof answer.tag_name !== "string") return null;
   const start = `https://github.com/${repository}/releases/download/`;
-  const file = (Array.isArray(answer.assets) ? answer.assets : []).find(
-    ({ name, state = "uploaded", browser_download_url: address }) =>
-      name === FILE && state === "uploaded" && String(address).startsWith(start),
+  const files = (Array.isArray(answer.assets) ? answer.assets : []).filter(
+    ({ state = "uploaded", browser_download_url: address }) => state === "uploaded" && String(address).startsWith(start),
   );
+  const named = (name) => files.find((one) => one.name === name);
+  const file = named(LAUNCHER) ?? named(OLD);
   if (!file) return null;
   const published = Date.parse(answer.published_at);
   return {
     version: answer.tag_name.replace(/^v(?=\d)/, ""),
     published: Number.isNaN(published) ? null : published,
+    name: file.name,
     address: file.browser_download_url,
     size: Number.isFinite(file.size) ? file.size : null,
     sha256: /^sha256:([0-9a-f]{64})$/.exec(file.digest)?.[1] ?? null,
+    tools: named(TOOLS)?.browser_download_url ?? null,
   };
 }
 

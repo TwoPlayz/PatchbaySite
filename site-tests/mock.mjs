@@ -177,24 +177,27 @@ export function list(path) {
   return undefined;
 }
 
+const SIZES = { "Patchbay.exe": 61_204_480, "Patchbay-Dev.zip": 14_730_112, "Patchbay.zip": 48_213_377 };
+
 /** What GitHub says about the newest release. */
-export function release(repository) {
+export function release(repository, version = "0.1.1", names = ["Patchbay-Dev.zip", "Patchbay.exe"]) {
   return {
-    tag_name: "v0.1.0",
+    tag_name: `v${version}`,
     draft: false,
     prerelease: false,
     published_at: days(1),
-    assets: [
-      {
-        name: "Patchbay.zip",
-        state: "uploaded",
-        size: 48_213_377,
-        digest: `sha256:${hash("Patchbay.zip")}`,
-        browser_download_url: `https://github.com/${repository}/releases/download/v0.1.0/Patchbay.zip`,
-      },
-    ],
+    assets: names.map((name) => ({
+      name,
+      state: "uploaded",
+      size: SIZES[name],
+      digest: `sha256:${hash(name)}`,
+      browser_download_url: `https://github.com/${repository}/releases/download/v${version}/${name}`,
+    })),
   };
 }
+
+/** The first one, which was a zip file. */
+export const oldRelease = (repository) => release(repository, "0.1.0", ["Patchbay.zip"]);
 
 const MOD = {
   id: "zoe.glow",

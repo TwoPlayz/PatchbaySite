@@ -90,6 +90,15 @@ test("modules only load what is there", () => {
   }
 });
 
+test("the first page has everything that its script fills in", () => {
+  const text = read("index.html");
+  for (const [, id] of read("js/home.js").matchAll(/\bat\("([^"]+)"\)/g)) assert.ok(text.includes(` id="${id}"`), id);
+  // Before GitHub has answered, and without JavaScript, it is about the newer kind of release.
+  const parts = [...text.matchAll(/ data-for="([^"]+)"( hidden)?>/g)].map(([, name, hidden]) => [name, Boolean(hidden)]);
+  assert.deepEqual(parts, [["Patchbay.exe", false], ["Patchbay.zip", true], ["Patchbay.exe", false]]);
+  assert.match(text, / id="tools" hidden>/);
+});
+
 test("the top and the bottom are the same everywhere, and one tab is the current one", () => {
   const part = (page, tag, name) => new RegExp(`<${tag} class="${name}">[^]*?</${tag}>`).exec(read(page))[0];
   const top = (page) => part(page, "header", "bar").replace(' aria-current="page"', "");

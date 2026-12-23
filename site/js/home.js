@@ -30,13 +30,18 @@ async function showRelease() {
   } else if (answer.state === "failed") {
     note.textContent = "GitHub does not answer. The button opens the page with all versions.";
   } else {
-    const { version, published, address, size: bytes, sha256 } = answer.release;
+    const { version, published, name, address, size: bytes, sha256, tools } = answer.release;
     link.href = address;
     text.textContent = "Download for Windows";
-    const facts = [`Version ${version}`, published && day(new Date(published)), bytes && size(bytes), "zip file"];
+    const facts = [`Version ${version}`, published && day(new Date(published)), bytes && size(bytes), name === "Patchbay.zip" && "zip file"];
     note.textContent = facts.filter(Boolean).join(" \u00b7 ");
+    at("hash-command").textContent = `Get-FileHash ${name}`;
     at("sha256").textContent = sha256 ?? "";
     at("hash").hidden = !sha256;
+    if (tools) at("tools-link").href = tools;
+    at("tools").hidden = !tools;
+    // Only for Patchbay.zip: it has a first step of its own, and does not update itself.
+    for (const part of document.querySelectorAll("[data-for]")) part.hidden = part.dataset.for !== name;
   }
 }
 

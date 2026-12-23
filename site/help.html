@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help - Patchbay</title>
-<meta name="description" content="Install Patchbay for STAGE TOUR, know what Windows may say, solve common problems, and remove it again.">
+<meta name="description" content="Install Patchbay for STAGE TOUR, know what Windows may say, keep it up to date, solve common problems, and remove it again.">
 <meta name="theme-color" content="#1b2027">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patchbay">
@@ -45,9 +45,10 @@
       <nav aria-label="On this page">
         <ul class="contents">
           <li><a href="#install">Install</a></li>
-          <li><a href="#windows">What Windows may say</a></li>
+          <li><a href="#windows">What the browser and Windows may say</a></li>
           <li><a href="#mods">Add a mod</a></li>
           <li><a href="#play">Play</a></li>
+          <li><a href="#updates">Updates</a></li>
           <li><a href="#problems">Common problems</a></li>
           <li><a href="#remove">Remove Patchbay</a></li>
           <li><a href="#make">Make a mod</a></li>
@@ -60,12 +61,12 @@
       <p>You need 64-bit Windows, Steam, and STAGE TOUR installed in Steam.</p>
       <ol class="steps">
         <li>
-          <h3>Unpack the zip file</h3>
-          <p><a href="index.html">Download Patchbay</a> and unpack all of it into one folder, for example <code>C:\Games\Patchbay</code>. It does not work from inside the zip file.</p>
+          <h3>Download Patchbay</h3>
+          <p>Get <code>Patchbay.exe</code> from the <a href="index.html">first page</a>. It is one file, and there is nothing to unpack. Keep it where you like, for example on the desktop.</p>
         </li>
         <li>
           <h3>Open Patchbay.exe</h3>
-          <p>Windows may warn you. <a href="#windows">What it means</a></p>
+          <p>Your browser and Windows may warn you. <a href="#windows">What it means</a></p>
         </li>
         <li>
           <h3>Add it to the game</h3>
@@ -76,14 +77,16 @@
     </section>
 
     <section class="part" id="windows" aria-labelledby="windows-title">
-      <h2 id="windows-title">What Windows may say</h2>
-      <p>Patchbay is not signed, so Windows cannot tell who made it.</p>
+      <h2 id="windows-title">What the browser and Windows may say</h2>
+      <p>Patchbay is not signed, so they cannot tell who made it, and few people have downloaded it yet. Go on only if you got it from this site or from <a href="https://github.com/TwoPlayz/Patchbay-Launcher/releases">its releases on GitHub</a>.</p>
+      <h3>“Patchbay.exe isn’t commonly downloaded”</h3>
+      <p>In Edge, point at the file in the list of downloads and click the three dots, then “Keep”, “Show more” and “Keep anyway”. Other browsers say it in their own words. Open their list of downloads and choose to keep the file.</p>
       <h3>“Windows protected your PC”</h3>
-      <p>Go on only if you got the zip file from this site or from <a href="https://github.com/TwoPlayz/Patchbay-Launcher/releases">its releases on GitHub</a>. Click “More info”, then “Run anyway”. To be sure that the file is the right one, compare its SHA-256 with the one on the <a href="index.html">first page</a>.</p>
+      <p>Click “More info”, then “Run anyway”. To be sure that the file is the right one, compare its SHA-256 with the one on the <a href="index.html">first page</a>.</p>
       <h3>Smart App Control</h3>
       <p>This part of Windows 11 can block programs that are not signed, and it has no exceptions. Patchbay may not work on such a computer.</p>
-      <h3>A virus scanner takes a file away</h3>
-      <p>Patchbay loads mods into another program, as harmful programs do too, and some scanners do not like that. Patchbay then says that files are missing. Look at the history of the scanner, and unpack the whole zip file again.</p>
+      <h3>A virus scanner takes Patchbay away</h3>
+      <p>Patchbay loads mods into another program, as harmful programs do too, and some scanners do not like that. Look at the history of the scanner, and download Patchbay again.</p>
     </section>
 
     <section class="part" id="mods" aria-labelledby="mods-title">
@@ -113,6 +116,13 @@
       <p>Patchbay works with every controller that Windows sees as an Xbox controller, also with guitars of this kind. It shows at the bottom what the buttons do. Windows that belong to Windows itself, for example to choose a file, need a mouse or a keyboard.</p>
     </section>
 
+    <section class="part" id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">Updates</h2>
+      <p>When there is a new version of Patchbay, it asks you. Click “Update now”, or “Later” if you want to play first. Its two files next to the game are updated without a question.</p>
+      <p>Patchbay keeps the mods from the list up to date in all instances. Each version of a mod is stored once, also if several instances use it.</p>
+      <p>Version 0.1.0 cannot update itself yet. <a href="index.html">Download Patchbay</a> once more, open it, and delete the old folder. Your mods and settings stay.</p>
+    </section>
+
     <section class="part" id="problems" aria-labelledby="problems-title">
       <h2 id="problems-title">Common problems</h2>
       <div class="answers">
@@ -126,11 +136,11 @@
         </details>
         <details>
           <summary>No mod is loaded after an update of the game</summary>
-          <p>You may need a newer Patchbay. Replace its folder, start it, and add it to the game again if it asks. Your mods and settings stay.</p>
+          <p>You may need a newer Patchbay. Open it, and click “Update now” if it asks. Your mods and settings stay.</p>
         </details>
         <details>
           <summary>One mod does not fit any more after an update of the game</summary>
-          <p>Look for an update of the mod, or switch it off until there is one.</p>
+          <p>Its author has to update it, and Patchbay then gets the new version by itself. Switch the mod off until then.</p>
         </details>
         <details>
           <summary>Patchbay refuses a mod</summary>
@@ -163,11 +173,11 @@
       <ol class="steps">
         <li>
           <h3>Take it out of the game</h3>
-          <p>In the settings of Patchbay, click “Remove Patchbay from the game”. The game folder is then as before. If you had switched on <code>patchbay://</code> links, switch them off there too.</p>
+          <p>In the settings of Patchbay, click “Remove Patchbay from the game”. The game folder is then as before.</p>
         </li>
         <li>
-          <h3>Delete its folder</h3>
-          <p>Close Patchbay and delete the folder you unpacked it into.</p>
+          <h3>Delete the program</h3>
+          <p>Close Patchbay and delete <code>Patchbay.exe</code>. If you still have version 0.1.0, delete its whole folder.</p>
         </li>
         <li>
           <h3>Delete your mods</h3>
@@ -179,7 +189,7 @@
 
     <section class="part" id="make" aria-labelledby="make-title">
       <h2 id="make-title">Make a mod</h2>
-      <p>You write mods in C#. You need to know a little of it, and nothing about Unity. Patchbay checks your mod against the installed game and tells you about most mistakes before the game starts.</p>
+      <p>You write mods in C#. You need to know a little of it, and nothing about Unity. Patchbay checks your mod against the installed game and tells you about most mistakes before the game starts. The tools are in <code>Patchbay-Dev.zip</code>, which is <a href="https://github.com/TwoPlayz/Patchbay-Launcher/releases/latest">next to the newest version on GitHub</a>.</p>
       <p class="buttons"><a class="button" href="https://github.com/TwoPlayz/Patchbay-Launcher/blob/main/docs/MODDING.md">Read the guide on GitHub</a> <a class="button plain" href="publish.html">Publish a mod</a></p>
     </section>
   </div>

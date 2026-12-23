@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { config } from "../site/js/config.js";
 import { newest, read } from "../site/js/releases.js";
-import { release } from "./mock.mjs";
+import { oldRelease, release } from "./mock.mjs";
 
-const REPOSITORY = "TwoPlayz/Patchbay-Launcher";
+const REPOSITORY = config.releases;
 const MINUTE = 60_000;
 
 function storage() {
@@ -25,22 +26,46 @@ function github(...answers) {
 
 test("a release tells everything the page shows", () => {
   const found = read(release(REPOSITORY), REPOSITORY);
+  const start = `https://github.com/${REPOSITORY}/releases/download/v0.1.1/`;
+  assert.equal(found.version, "0.1.1");
+  assert.deepEqual([found.name, found.address, found.tools], ["Patchbay.exe", `${start}Patchbay.exe`, `${start}Patchbay-Dev.zip`]);
+  assert.equal(found.size, 61_204_480);
+  assert.equal(`sha256:${found.sha256}`, release(REPOSITORY).assets.find(({ name }) => name === "Patchbay.exe").digest);
+  assert.ok(found.published > 0);
+});
+
+test("the first release was a zip file, and can be downloaded until there is a newer one", () => {
+  const found = read(oldRelease(REPOSITORY), REPOSITORY);
   assert.equal(found.version, "0.1.0");
+  assert.equal(found.name, "Patchbay.zip");
   assert.equal(found.address, `https://github.com/${REPOSITORY}/releases/download/v0.1.0/Patchbay.zip`);
   assert.equal(found.size, 48_213_377);
   assert.match(found.sha256, /^[0-9a-f]{64}$/);
-  assert.ok(found.published > 0);
+  assert.equal(found.tools, null);
+  const both = release(REPOSITORY, "0.1.1", ["Patchbay.zip", "Patchbay.exe"]);
+  assert.equal(read(both, REPOSITORY).name, "Patchbay.exe");
+});
+
+test("the tools for authors are only offered if they are there", () => {
+  assert.equal(read(release(REPOSITORY, "0.1.1", ["Patchbay.exe"]), REPOSITORY).tools, null);
+  assert.equal(read(release(REPOSITORY, "0.1.1", ["Patchbay-Dev.zip"]), REPOSITORY), null, "they are not Patchbay");
+  for (const more of [{ state: "starter" }, { browser_download_url: "https://evil.example/Patchbay-Dev.zip" }]) {
+    const answer = release(REPOSITORY);
+    Object.assign(answer.assets.find(({ name }) => name === "Patchbay-Dev.zip"), more);
+    const found = read(answer, REPOSITORY);
+    assert.deepEqual([found.name, found.tools], ["Patchbay.exe", null]);
+  }
 });
 
 test("only the file of Patchbay counts, and only from its repository", () => {
   const change = (more) => ({ ...release(REPOSITORY), ...more });
-  const file = release(REPOSITORY).assets[0];
+  const file = release(REPOSITORY).assets.find(({ name }) => name === "Patchbay.exe");
   assert.equal(read(change({ assets: [] }), REPOSITORY), null);
   assert.equal(read(change({ assets: undefined }), REPOSITORY), null);
   assert.equal(read(change({ draft: true }), REPOSITORY), null);
   assert.equal(read(change({ assets: [{ ...file, name: "Source.zip" }] }), REPOSITORY), null);
   assert.equal(read(change({ assets: [{ ...file, state: "starter" }] }), REPOSITORY), null, "still being uploaded");
-  for (const address of ["javascript:alert(1)", "https://evil.example/Patchbay.zip", "https://github.com/TwoPlayz/Other/releases/download/v1/Patchbay.zip", undefined]) {
+  for (const address of ["javascript:alert(1)", "https://evil.example/Patchbay.exe", "https://github.com/TwoPlayz/Other/releases/download/v1/Patchbay.exe", undefined]) {
     assert.equal(read(change({ assets: [{ ...file, browser_download_url: address }] }), REPOSITORY), null, address);
   }
   const several = change({ assets: [{ ...file, name: "patchbay-cli.zip" }, file] });
@@ -49,11 +74,19 @@ test("only the file of Patchbay counts, and only from its repository", () => {
 });
 
 test("what is missing is left out", () => {
-  const answer = release(REPOSITORY);
-  Object.assign(answer.assets[0], { digest: null, size: undefined });
-  Object.assign(answer, { published_at: "soon", tag_name: "nightly" });
-  const found = read(answer, REPOSITORY);
-  assert.deepEqual([found.sha256, found.size, found.published, found.version], [null, null, null, "nightly"]);
+  for (const make of [release, oldRelease]) {
+    const answer = make(REPOSITORY);
+    for (const file of answer.assets) Object.assign(file, { digest: null, size: undefined });
+    Object.assign(answer, { published_at: "soon", tag_name: "nightly" });
+    const found = read(answer, REPOSITORY);
+    assert.deepEqual([found.sha256, found.size, found.published, found.version], [null, null, null, "nightly"]);
+    assert.ok(found.address);
+  }
+  for (const digest of [undefined, "", "sha512:00", `sha256:${"g".repeat(64)}`]) {
+    const answer = release(REPOSITORY, "0.1.1", ["Patchbay.exe"]);
+    answer.assets[0].digest = digest;
+    assert.equal(read(answer, REPOSITORY).sha256, null, digest);
+  }
 });
 
 test("GitHub is asked once in ten minutes", async () => {
@@ -61,7 +94,7 @@ test("GitHub is asked once in ten minutes", async () => {
   const fetch = github(release(REPOSITORY));
   const at = (now) => newest(REPOSITORY, { fetch, storage: place, now });
   assert.equal((await at(1000)).state, "found");
-  assert.equal((await at(1000 + 9 * MINUTE)).release.version, "0.1.0");
+  assert.equal((await at(1000 + 9 * MINUTE)).release.version, "0.1.1");
   assert.equal(fetch.asked.length, 1);
   await at(1000 + 10 * MINUTE);
   assert.equal(fetch.asked.length, 2);
@@ -105,7 +138,7 @@ test("storage that is forbidden, damaged or about something else is no problem",
     assert.equal((await newest(REPOSITORY, { fetch: github(release(REPOSITORY)), storage: place })).state, "found");
   }
   const place = storage();
-  place.setItem("patchbay.release", "{");
+  place.setItem("patchbay.release-2", "{");
   assert.equal((await newest(REPOSITORY, { fetch: github(404), storage: place, now: 5 })).state, "none");
   const other = github(release("a/b"));
   assert.equal((await newest("a/b", { fetch: other, storage: place, now: 6 })).state, "found");
